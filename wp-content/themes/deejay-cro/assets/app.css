@@ -795,3 +795,51 @@ body.dc-certmodal-open{overflow:hidden}
   .dc-minicert{width:64px;height:64px}
   .dc-about__certs-all{font-size:13px}
 }
+
+
+/* ==========================================================
+   Palette v2 (Dec 2026): one ink, one accent, calm neutrals.
+   Ink    #111721  text, dark sections
+   Accent #D40000  CTAs, highlights, active states (hover #B00000)
+   Tint   #FBEDED  soft accent backgrounds
+   Greys  #FFFFFF bg, #F5F6F7 surface, #E7E8EA lines, #6B717C muted
+   Green  #12B76A  status only (available, verified, success tick)
+   Rule: no other hues. Third-party logos render in ink/white.
+   ========================================================== */
+:root{--tint:#FBEDED;--ok:#12B76A;--muted:#6B717C;--line:#E7E8EA;--grey:#F5F6F7}
+
+/* marquee: yellow band -> ink band */
+.dc-marquee{background:var(--dark)}
+.dc-marquee__item{color:#fff}
+.dc-marquee__dot{background:var(--red)}
+
+/* review stars: orange -> accent */
+.dc-stars{color:var(--red)}
+
+/* works section: drop the blue glow */
+.dc-work::before{background-image:radial-gradient(1100px 560px at 72% 6%, rgba(212,0,0,.12), transparent 60%),linear-gradient(180deg,#0d1420 0%,#111a28 100%)}
+
+/* "Top Rated on Upwork" pill and badges: blue -> neutral + ink */
+.dc-verify{background:var(--grey);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.dc-verify svg path:first-child{fill:var(--red)}
+.dc-badge__medal{filter:drop-shadow(0 8px 16px rgba(17,23,33,.28))}
+.dc-badge__medal::before{box-shadow:0 10px 24px -12px rgba(17,23,33,.4)}
+.dc-badge__ring{border-color:var(--red)}
+.dc-flip__front .dc-badge__medal,.dc-flip__back .dc-badge__medal{filter:drop-shadow(0 8px 16px rgba(17,23,33,.28))}
+.dc-flip__front .dc-badge__medal::before,.dc-flip__back .dc-badge__medal::before{box-shadow:0 10px 24px -12px rgba(17,23,33,.4)}
+.dc-flip__front .dc-badge__tip,.dc-flip__back .dc-badge__tip{color:var(--ink)}
+
+/* Reach Out Today: orange/yellow gradient -> ink panel with a soft accent glow */
+.dc-form-card{background:radial-gradient(90% 80% at 100% 0%, rgba(212,0,0,.28), transparent 55%),linear-gradient(160deg,#141b27 0%,#0d131d 100%)}
+.dc-form-card .dc-fly svg{filter:none}
+
+/* contact modal: drop the blue glow, errors use the accent tint */
+.dc-quiz{background:radial-gradient(900px 520px at 82% -10%, rgba(212,0,0,.14), transparent 60%),linear-gradient(180deg,#0e1520,#0b111b)}
+.dc-quiz__err{color:#ff9b9b}
+
+/* success tick stays green (status colour) */
+.dc-success__ring{stroke:var(--ok);fill:rgba(18,183,106,.08)}
+.dc-success__tick{stroke:var(--ok)}
+/* primary form button uses the accent on the dark panel */
+.dc-submit{background:var(--red)}
+.dc-submit:hover{background:var(--red-dark)}
